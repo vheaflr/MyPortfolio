@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | Vhea Flor</title>
+
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Leaflet map CSS -->
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <!-- Leaflet map JavaScript -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <header class="site-header">
+        <a href="home.html" class="logo">vhea<span>.</span></a>
+
+        <button class="menu-toggle" aria-label="Toggle navigation">
+            ☰
+        </button>
+
+        <nav class="nav-links">
+            <a href="home.html">Home</a>
+            <a href="portfolio.html">Portfolio</a>
+            <a href="contact.html" class="active">Contact</a>
+        </nav>
+    </header>
+
+    <main class="section-wrap page-top">
+
+        <div class="section-heading">
+            <p class="eyebrow">LET'S CONNECT</p>
+
+            <h1>
+                Have a Question?<br>
+                <span>Let's Talk.</span>
+            </h1>
+
+            <p class="lead">
+                Feel free to contact me for collaborations,
+                school projects, or friendly conversations.
+            </p>
+        </div>
+
+        <section class="contact-layout">
+
+            <!-- CONTACT INFORMATION -->
+            <div class="info-card contact-details">
+
+                <p class="eyebrow">CONTACT DETAILS</p>
+                <h2>Find Me Here</h2>
+
+                <div class="contact-line">
+                    <span>✉</span>
+                    <div>
+                        <small>EMAIL</small>
+                        <p>biaaplorrr2789@gmail.com</p>
+                    </div>
+                </div>
+
+                <div class="contact-line">
+                    <span>⌖</span>
+                    <div>
+                        <small>LOCATION</small>
+                        <p>Manolo Fortich, Bukidnon, Philippines</p>
+                    </div>
+                </div>
+
+                <div class="contact-line">
+                    <span>◎</span>
+                    <div>
+                        <small>GITHUB</small>
+                        <p>
+                            <a href="https://github.com/vheaflr"
+                               target="_blank" rel="noopener">
+                                My GitHub
+                            </a>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="contact-line">
+                    <span>↗</span>
+                    <div>
+                        <small>FACEBOOK</small>
+                        <p>VH EA</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- LEAFLET MAP -->
+            <div class="map-card">
+
+                <div class="map-heading">
+                    <div>
+                        <p class="eyebrow">MY COMMUNITY</p>
+                        <h2>Places Around Manolo Fortich</h2>
+                    </div>
+
+                    <span class="map-count">10 Locations</span>
+                </div>
+
+                <div id="map"></div>
+
+                <p class="map-note">
+                    Map locations are sample coordinates and should
+                    be verified before submission. The Home marker
+                    is a placeholder. Do not publish your exact
+                    residential address.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <span>© <span data-year></span> Vhea Flor</span>
+        <span>Thank you for visiting!</span>
+    </footer>
+
+</body>
+</html>

@@ -71,22 +71,19 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
 
+
     // =====================================
     // LEAFLET INTERACTIVE MAP
     // =====================================
 
     const mapElement = document.getElementById("map");
 
-    // Only run this part on the Contact page.
     if (mapElement && typeof L !== "undefined") {
 
-        // Starting location: Manolo Fortich, Bukidnon.
-        const map = L.map("map").setView(
-            [8.3650, 124.8680],
-            15
-        );
+        // INITIALIZE MAP
+        const map = L.map("map");
 
-        // Load the OpenStreetMap map tiles.
+        // OPENSTREETMAP
         L.tileLayer(
             "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
             {
@@ -95,98 +92,105 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         ).addTo(map);
 
+        // 10 LOCATIONS
+        
+const places = [
+    {
+        name: "My Home",
+        lat: 8.4063,
+        lng: 124.8559,
+        note: "My personal place of residence, where I spend time with my family and enjoy the comfort of home."
+    },
+    {
+        name: "Northern Bukidnon State College",
+        lat: 8.36071,
+        lng: 124.86942,
+        note: "My college where I continue my education, develop my programming skills, and gain knowledge in Information Technology."
+    },
+    {
+        name: "Jollibee",
+        lat: 8.3676,
+        lng: 124.8652,
+        note: "A popular Filipino fast-food restaurant where people can enjoy affordable meals, snacks, and quality time with friends and family."
+    },
+    {
+        name: "Immaculate Conception Church",
+        lat: 8.3690,
+        lng: 124.8650,
+        note: "A place of worship where members of the community gather for prayer, reflection, and religious celebrations."
+    },
+    {
+        name: "Manolo Fortich Police Station",
+        lat: 8.36954,
+        lng: 124.86806,
+        note: "A public safety facility responsible for maintaining peace and order, enforcing the law, and protecting the local community."
+    },
+    {
+        name: "Manolo Fortich Fire Station",
+        lat: 8.36935,
+        lng: 124.86795,
+        note: "A public emergency response facility that provides fire protection, rescue operations, and assistance during emergencies."
+    },
+    {
+        name: "Manolo Fortich Public Market",
+        lat: 8.3660,
+        lng: 124.8620,
+        note: "A local marketplace where residents and visitors can purchase fresh produce, groceries, household essentials, and other daily necessities."
+    },
+    {
+        name: "Manolo Fortich Municipal Gymnasium",
+        lat: 8.3680,
+        lng: 124.8660,
+        note: "A community venue for sports activities, physical fitness, school events, and various public gatherings."
+    },
+    {
+        name: "Manolo Fortich Public Cemetery",
+        lat: 8.3710,
+        lng: 124.8680,
+        note: "A memorial resting place where families remember, honor, and pay their respects to their departed loved ones."
+    },
+    {
+        name: "Manolo Fortich Municipal Hall",
+        lat: 8.3718,
+        lng: 124.8564,
+        note: "The center of local government operations where residents can access public services, administrative assistance, and municipal information."
+    }
+];
 
-        // List of 10 sample locations.
-        // Verify and adjust these coordinates before submission.
-        const places = [
+        // CREATE MARKERS
+        const markerBounds = [];
 
-            {
-                name: "Home (Private Placeholder)",
-                lat: 8.3630,
-                lng: 124.8640,
-                note: "Move this marker to your approximate home area privately."
-            },
+        places.forEach(function(place, index) {
 
-            {
-                name: "Northern Bukidnon State College",
-                lat: 8.36071,
-                lng: 124.86942,
-                note: "NBSC - Kihare, Tankulan, Manolo Fortich."
-            },
+            const marker = L.marker([
+                place.lat,
+                place.lng
+            ]).addTo(map);
 
-            {
-                name: "Jollibee - Manolo Fortich Area",
-                lat: 8.3690,
-                lng: 124.8670,
-                note: "Verify the exact branch location."
-            },
+            marker.bindPopup(`
+                <div class="map-popup">
+                    <strong>${index + 1}. ${place.name}</strong>
+                    <p>${place.note}</p>
+                </div>
+            `);
 
-            {
-                name: "Immaculate Conception Church",
-                lat: 8.3690,
-                lng: 124.8650,
-                note: "Verify the exact church marker."
-            },
-
-            {
-                name: "Manolo Fortich Police Station",
-                lat: 8.36954,
-                lng: 124.86806,
-                note: "Police station."
-            },
-
-            {
-                name: "Manolo Fortich Fire Station",
-                lat: 8.36935,
-                lng: 124.86795,
-                note: "Fire station."
-            },
-
-            {
-                name: "Manolo Fortich Public Market",
-                lat: 8.3660,
-                lng: 124.8620,
-                note: "Public market - approximate marker."
-            },
-
-            {
-                name: "Manolo Fortich Gymnasium",
-                lat: 8.3680,
-                lng: 124.8660,
-                note: "Gymnasium - approximate marker."
-            },
-
-            {
-                name: "Manolo Fortich Public Cemetery",
-                lat: 8.3710,
-                lng: 124.8680,
-                note: "Public cemetery - approximate marker."
-            },
-
-            {
-                name: "Municipal Hall",
-                lat: 8.3670,
-                lng: 124.8640,
-                note: "Municipal Hall - approximate marker."
-            }
-
-        ];
-
-
-        // Add all 10 markers to the map.
-        places.forEach(function (place, index) {
-
-            L.marker([place.lat, place.lng])
-                .addTo(map)
-                .bindPopup(
-                    "<strong>" +
-                    (index + 1) + ". " +
-                    place.name +
-                    "</strong><br>" +
-                    place.note
-                );
+            markerBounds.push([
+                place.lat,
+                place.lng
+            ]);
 
         });
+
+        // SHOW ALL 10 MARKERS
+        map.fitBounds(markerBounds, {
+            padding: [30, 30],
+            maxZoom: 16
+        });
+
+        // FIX MAP DISPLAY SIZE
+        setTimeout(function() {
+            map.invalidateSize();
+        }, 200);
 
     } else if (mapElement) {
 
@@ -194,6 +198,7 @@ document.addEventListener("DOMContentLoaded", function () {
             "Map could not load. Please check your internet connection.";
 
     }
+
     // DISPLAY LANGUAGE CONTRIBUTION IN EACH ACTIVITY CARD
 
 document.querySelectorAll(".activity-languages").forEach(container => {
